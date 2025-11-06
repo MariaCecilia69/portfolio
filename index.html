@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --bg-card: #252525;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border: #333;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animações CSS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            animation: slideInFromTop 0.5s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        .nav-links a.active {
+            color: var(--text-primary);
+            background: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Seções */
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1, h2 {
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Sobre Mim */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h1 {
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            animation: fadeInLeft 0.8s ease 0.2s backwards;
+        }
+
+        .accent-text {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .photo-container {
+            position: relative;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        .photo-wrapper {
+            aspect-ratio: 1;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: var(--bg-card);
+            box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .photo-wrapper:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 30px 80px rgba(59, 130, 246, 0.5);
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Projetos */
+        #projetos {
+            background: var(--bg-secondary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+            border-color: var(--accent);
+        }
+
+        .project-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--bg-secondary);
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Certificados */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .certificate-card {
+            aspect-ratio: 4/3;
+            background: var(--bg-card);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .certificate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .certificate-card:hover::before {
+            left: 100%;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.3);
+            border-color: var(--accent);
+        }
+
+        .certificate-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .certificate-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .certificate-info {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Tecnologias */
+        #tecnologias {
+            background: var(--bg-secondary);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tech-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.3);
+            border-color: var(--accent);
+        }
+
+        .tech-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover .tech-icon {
+            transform: rotate(360deg) scale(1.1);
+            background: var(--accent);
+        }
+
+        .tech-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .tech-level {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--bg-secondary);
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #8b5cf6);
+            border-radius: 1rem;
+            transition: width 1.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .progress-text {
+            text-align: right;
+            margin-top: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Idiomas */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .language-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .language-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+            border-color: var(--accent);
+        }
+
+        .flag {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .language-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .circular-progress {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1rem;
+        }
+
+        .circular-progress svg {
+            transform: rotate(-90deg);
+        }
+
+        .circular-progress circle {
+            fill: none;
+            stroke-width: 10;
+        }
+
+        .circle-bg {
+            stroke: var(--bg-secondary);
+        }
+
+        .circle-progress {
+            stroke: var(--accent);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .progress-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .proficiency {
+            color: var(--text-secondary);
+        }
+
+        /* Contato */
+        #contato {
+            background: var(--bg-secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        }
+
+        .contact-card.instagram:hover {
+            background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+            border-color: transparent;
+        }
+
+        .contact-card.email:hover {
+            background: var(--accent);
+            border-color: transparent;
+        }
+
+        .contact-card.whatsapp:hover {
+            background: #25d366;
+            border-color: transparent;
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .contact-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .contact-handle {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .contact-card:hover .contact-handle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            border-radius: 1rem;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 3rem;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .cta-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-card p {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--accent);
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            margin-top: 3rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 1rem;
+                border-top: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .projects-grid,
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Partículas de fundo */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particleFloat 10s infinite ease-in-out;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-100px) translateX(50px);
+            }
+            50% {
+                transform: translateY(-200px) translateX(-50px);
+            }
+            75% {
+                transform: translateY(-100px) translateX(100px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navegação -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">MCMFC</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#sobre" class="nav-link active">Sobre Mim</a></li>
+                <li><a href="#projetos" class="nav-link">Projetos</a></li>
+                <li><a href="#tecnologias" class="nav-link">Tecnologias</a></li>
+                <li><a href="#idiomas" class="nav-link">Idiomas</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sobre Mim -->
+    <section id="sobre">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h1>Olá, eu sou <span class="accent-text">Maria Cecília Machado da França Costa</span></h1>
+                    <p>Desenvolvedora apaixonada por criar experiências digitais incríveis e funcionais.</p>
+                    <p>Possuo mais de 20 certificados na área de tecnologia.</p>
+                    <p>Especializada em desenvolvimento web com foco em criar soluções elegantes e eficientes. Sempre buscando aprender novas tecnologias e aprimorar minhas habilidades para entregar os melhores resultados.</p>
+                </div>
+                <div class="photo-container">
+                    <div class="photo-wrapper">
+                        <img src="https://files.catbox.moe/j0pge6.jpg" alt="Minha foto">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos">
+        <div class="container">
+            <h2 class="animate-on-scroll">Meus Projetos</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem;" class="animate-on-scroll">Alguns dos projetos que desenvolvi e que demonstram minhas habilidades</p>
+            
+            <div class="projects-grid">
+                <div class="project-card animate-on-scroll">
+                    <div class="project-image">
+                        <img src="https://files.catbox.moe/60edcy.png" alt="Projeto 1">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Museu do Rap</h3>
+                        <p class="project-description">É um espaço digital que celebra o universo do rap, mostrando artistas, letras, músicas e imagens marcantes do gênero. O conteúdo é organizado em cards verticais, com um visual moderno e dinâmico que valoriza a estética urbana e o ritmo das ruas, transformando o estilo em experiência visual e sonora.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://mariacecilia69.github.io/MdRap7/" class="btn btn-primary">🔗 Ver Projeto</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card animate-on-scroll">
+                    <div class="project-image">
+                        <img src="https://files.catbox.moe/enxyeb.png" alt="Projeto 2">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Projeto educativo sobre arraylist em Java</h3>
+                        <p class="project-description">Um projeto educativo, em que o conceito de ArrayList em Java é explicado através da metáfora de uma “mochila mágica”. O site permite: “Adicionar”, “Remover último”, “Limpar tudo” — e mostra os métodos (add(), remove(), get(), size(), contains(), etc).</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Java</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://mariacecilia69.github.io/ARRAYLIST.JAVA/" class="btn btn-primary">🔗 Ver Projeto</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card animate-on-scroll">
+                    <div class="project-image">
+                        <img src="https://files.catbox.moe/2ijyxk.png" alt="Projeto 3">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">CocoPack</h3>
+                        <p class="project-description">Site institucional que apresenta uma marca fictícia ou conceitual de embalagens sustentáveis, feita a partir de fibra de coco. O título “O Futuro das Embalagens” se destaca, e vemos duas áreas principais: Cliente e Vendedor, com funcionalidades como login, ver preços, avaliações, e edição de preços. No corpo, demonstram-se etapas concretas da produção: coleta, limpeza, trituração, moldagem, secagem, acabamento, e inclusão de QR Code.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">Javascript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://mariacecilia69.github.io/CocoPack/" class="btn btn-primary">🔗 Ver Projeto</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Tecnologias -->
+    <section id="tecnologias">
+        <div class="container">
+            <h2 class="animate-on-scroll">Tecnologias</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem;" class="animate-on-scroll">As tecnologias que domino e utilizo no dia a dia</p>
+            
+            <div class="tech-grid">
+                <div class="tech-card animate-on-scroll">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="color: #e34c26;">📄</div>
+                        <div class="tech-info">
+                            <h3>HTML</h3>
+                            <p class="tech-level">Avançado</p>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="90"></div>
+                    </div>
+                    <p class="progress-text">90%</p>
+                </div>
+
+                <div class="tech-card animate-on-scroll">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="color: #264de4;">🎨</div>
+                        <div class="tech-info">
+                            <h3>CSS</h3>
+                            <p class="tech-level">Avançado</p>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="85"></div>
+                    </div>
+                    <p class="progress-text">85%</p>
+                </div>
+
+                <div class="tech-card animate-on-scroll">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="color: #f0db4f;">⚡</div>
+                        <div class="tech-info">
+                            <h3>JavaScript</h3>
+                            <p class="tech-level">Avançado</p>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="80"></div>
+                    </div>
+                    <p class="progress-text">80%</p>
+                </div>
+
+                <div class="tech-card animate-on-scroll">
+                    <div class="tech-header">
+                        <div class="tech-icon" style="color: #f89820;">☕</div>
+                        <div class="tech-info">
+                            <h3>Java</h3>
+                            <p class="tech-level">Básico</p>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="50"></div>
+                    </div>
+                    <p class="progress-text">50%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Idiomas -->
+    <section id="idiomas">
+        <div class="container">
+            <h2 class="animate-on-scroll">Idiomas</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem;" class="animate-on-scroll">Minha proficiência em diferentes idiomas</p>
+            
+            <div class="languages-grid">
+                <div class="language-card animate-on-scroll">
+                    <div class="flag">🇧🇷</div>
+                    <h3 class="language-name">Português</h3>
+                    <div class="circular-progress">
+                        <svg width="150" height="150">
+                            <circle class="circle-bg" cx="75" cy="75" r="65"></circle>
+                            <circle class="circle-progress" cx="75" cy="75" r="65" data-progress="100"></circle>
+                        </svg>
+                        <div class="progress-value">100%</div>
+                    </div>
+                    <p class="proficiency">Nativo</p>
+                </div>
+
+                <div class="language-card animate-on-scroll">
+                    <div class="flag">🇪🇸</div>
+                    <h3 class="language-name">Espanhol</h3>
+                    <div class="circular-progress">
+                        <svg width="150" height="150">
+                            <circle class="circle-bg" cx="75" cy="75" r="65"></circle>
+                            <circle class="circle-progress" cx="75" cy="75" r="65" data-progress="60"></circle>
+                        </svg>
+                        <div class="progress-value">60%</div>
+                    </div>
+                    <p class="proficiency">Intermediário</p>
+                </div>
+
+                <div class="language-card animate-on-scroll">
+                    <div class="flag">🇺🇸</div>
+                    <h3 class="language-name">Inglês</h3>
+                    <div class="circular-progress">
+                        <svg width="150" height="150">
+                            <circle class="circle-bg" cx="75" cy="75" r="65"></circle>
+                            <circle class="circle-progress" cx="75" cy="75" r="65" data-progress="50"></circle>
+                        </svg>
+                        <div class="progress-value">50%</div>
+                    </div>
+                    <p class="proficiency">Intermediário</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+        <div class="container">
+            <h2 class="animate-on-scroll">Entre em Contato</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem;" class="animate-on-scroll">Vamos conversar sobre seu próximo projeto ou oportunidade</p>
+            
+            <div class="contact-grid">
+                <a href="https://www.instagram.com/maria_mfcosta/" target="_blank" class="contact-card instagram animate-on-scroll">
+                    <div class="contact-icon">📷</div>
+                    <div>
+                        <p class="contact-name">Instagram</p>
+                        <p class="contact-handle">@maria_mfcosta</p>
+                    </div>
+                </a>
+
+                <a href="mailto:yukio16041120@gmail.com" class="contact-card email animate-on-scroll">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <p class="contact-name">Email</p>
+                        <p class="contact-handle">yukio16041120@gmail.com</p>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/5575982831142" target="_blank" class="contact-card whatsapp animate-on-scroll">
+                    <div class="contact-icon">💬</div>
+                    <div>
+                        <p class="contact-name">WhatsApp</p>
+                        <p class="contact-handle">+55 (75) 98283-1142</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="cta-card animate-on-scroll">
+                <h3>Pronto para começar?</h3>
+                <p>Estou sempre aberta a concluir novos projetos e obter novas oportunidades de colaboração</p>
+                <a href="mailto:yukio16041120@gmail.com" class="btn-cta">
+                    ✉️ Enviar Email
+                </a>
+            </div>
+
+            <footer>
+                <p>© 2025 MCMFC. Todos os direitos reservados.</p>
+            </footer>
+        </div>
+    </section>
+
+    <script>
+        
+
+        // Gerar partículas
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Menu mobile
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Navegação suave
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Atualizar link ativo na navegação
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Animação de scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animar barras de progresso
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBar = entry.target.querySelector('.progress-fill');
+                    if (progressBar) {
+                        const progress = progressBar.getAttribute('data-progress');
+                        progressBar.style.width = progress + '%';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.tech-card').forEach(card => {
+            progressObserver.observe(card);
+        });
+
+        // Animar círculos de progresso
+        const circleObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const circles = entry.target.querySelectorAll('.circle-progress');
+                    circles.forEach(circle => {
+                        const progress = circle.getAttribute('data-progress');
+                        const circumference = 2 * Math.PI * 65;
+                        const offset = circumference - (progress / 100) * circumference;
+                        circle.style.strokeDasharray = circumference;
+                        circle.style.strokeDashoffset = offset;
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.language-card').forEach(card => {
+            circleObserver.observe(card);
+        });
+    </script>
+</body>
+</html>
